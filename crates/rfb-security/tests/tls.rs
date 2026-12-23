@@ -1,6 +1,9 @@
 //! The certificate trust policy, against real certificates and real (in-memory)
 //! TLS handshakes.
 
+// rustls deprecated `ring` for lacking post-quantum key exchange; keeping it is deliberate for now.
+#![allow(deprecated)]
+
 use std::sync::Arc;
 
 use rcgen::{BasicConstraints, CertificateParams, IsCa, KeyPair};

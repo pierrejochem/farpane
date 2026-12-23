@@ -29,6 +29,8 @@ fn bad(msg: impl Into<String>) -> io::Error {
 ///
 /// # Errors
 /// Unreadable or invalid files, or a key that does not match the certificate.
+// rustls deprecated `ring` for lacking post-quantum key exchange; keeping it is deliberate for now.
+#[allow(deprecated)]
 pub fn load(cert_path: &Path, key_path: &Path) -> io::Result<Identity> {
     let certs: Vec<CertificateDer<'static>> = CertificateDer::pem_file_iter(cert_path)
         .map_err(|e| bad(format!("{}: {e}", cert_path.display())))?
