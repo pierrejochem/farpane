@@ -1,6 +1,9 @@
 //! TLS certificate trust through the window: ask on first sight, remember the
 //! choice, warn loudly when a known server's certificate changes.
 
+// rustls deprecated `ring` for lacking post-quantum key exchange; keeping it is deliberate for now.
+#![allow(deprecated)]
+
 use std::{fs, sync::Arc, time::Duration};
 
 use egui::{Context, Pos2, RawInput, Rect as UiRect, Vec2};

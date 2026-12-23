@@ -1,6 +1,9 @@
 //! `VeNCrypt` over TLS: every subtype, certificate trust and the retry flow,
 //! and proof that the traffic really is encrypted.
 
+// rustls deprecated `ring` for lacking post-quantum key exchange; keeping it is deliberate for now.
+#![allow(deprecated)]
+
 use std::{
     sync::{Arc, Mutex},
     time::Duration,
