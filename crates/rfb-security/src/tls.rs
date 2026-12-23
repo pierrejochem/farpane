@@ -180,6 +180,8 @@ impl ServerCertVerifier for Verifier {
 ///
 /// # Errors
 /// A message if a root certificate is unusable.
+// rustls deprecated `ring` for lacking post-quantum key exchange; keeping it is deliberate for now.
+#[allow(deprecated)]
 pub fn client_config(
     pins: Vec<Fingerprint>,
     extra_roots: &[Vec<u8>],

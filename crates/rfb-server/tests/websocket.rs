@@ -1,6 +1,9 @@
 //! The WebSocket listener, with clients that behave like noVNC: a browser
 //! opens `ws://` or `wss://`, then speaks RFB in binary frames.
 
+// rustls deprecated `ring` for lacking post-quantum key exchange; keeping it is deliberate for now.
+#![allow(deprecated)]
+
 use std::{io, sync::Arc, time::Duration};
 
 use rcgen::{CertificateParams, KeyPair};
